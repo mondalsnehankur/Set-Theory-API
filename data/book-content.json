@@ -1,0 +1,731 @@
+{
+  "meta": {
+    "title": "The Language of Sets",
+    "subtitle": "A Comprehensive Guide to Set Theory for Every Learner",
+    "author": "Mr Snehankur Mondal",
+    "authorRole": "MCA Student, CHRIST (Deemed to be University)",
+    "edition": "First Edition",
+    "year": "2025"
+  },
+  "chapters": [
+    {
+      "id": "ch1",
+      "number": 1,
+      "title": "What Is a Set?",
+      "subtitle": "Sets, elements, and the language of belonging",
+      "page": 3,
+      "intro": "A set is one of the simplest, yet most powerful, ideas in all of mathematics — so fundamental that nearly every other branch of mathematics is built on top of it. In plain words, a set is a well-defined collection of distinct objects.",
+      "sections": [
+        {
+          "heading": "Definition",
+          "type": "definition",
+          "term": "Set",
+          "body": "A well-defined collection of distinct objects, considered together as a single entity. The objects in a set are called its elements or members."
+        },
+        {
+          "heading": "A set vs. a collection that isn't a set",
+          "type": "text",
+          "body": "The phrase \"well-defined\" is doing a lot of work in that definition. It means that for any object we can think of, we must be able to say with total certainty whether it belongs to the collection or not — there should be no room for opinion or ambiguity.",
+          "list": [
+            "\"The collection of all vowels in the English alphabet\" — this IS a set. We can list its members exactly: a, e, i, o, u. There is no disagreement possible.",
+            "\"The collection of all talented singers\" — this is NOT a set in the mathematical sense, because \"talented\" is subjective. Two people could reasonably disagree about who belongs."
+          ]
+        },
+        {
+          "heading": "Notation and Terminology",
+          "type": "list",
+          "list": [
+            "Sets are usually named with capital letters: A, B, C, X, Y, ...",
+            "Elements are usually written with small letters: a, b, c, x, y, ...",
+            "Elements are written inside curly braces {}, separated by commas.",
+            "If x is an element of set A, we write x ∈ A (read: \"x belongs to A\").",
+            "If x is not an element of set A, we write x ∉ A (read: \"x does not belong to A\")."
+          ]
+        },
+        {
+          "heading": "Example 1.1",
+          "type": "example",
+          "body": "Let A = {1, 2, 3, 4, 5}. Here, 3 ∈ A (3 belongs to A), but 7 ∉ A (7 does not belong to A)."
+        },
+        {
+          "heading": "Standard Number Sets",
+          "type": "table",
+          "intro": "Certain sets of numbers are used so often in mathematics that they are given their own reserved symbols. You will meet these throughout this book.",
+          "columns": ["Symbol", "Name", "Description"],
+          "rows": [
+            ["ℕ", "Natural numbers", "{1, 2, 3, 4, ...} — counting numbers"],
+            ["𝕎", "Whole numbers", "{0, 1, 2, 3, ...} — natural numbers plus zero"],
+            ["ℤ", "Integers", "{..., −2, −1, 0, 1, 2, ...}"],
+            ["ℚ", "Rational numbers", "Numbers expressible as p/q, where q ≠ 0"],
+            ["ℝ", "Real numbers", "All rational and irrational numbers together"],
+            ["ℂ", "Complex numbers", "Numbers of the form a + bi"]
+          ],
+          "caption": "Figure 1.1 — Each number system nests inside the next: N ⊂ W ⊂ Z ⊂ Q ⊂ R."
+        }
+      ],
+      "recap": [
+        "A set is a well-defined collection of distinct objects (elements).",
+        "'Well-defined' means membership must be decidable with certainty, never a matter of opinion.",
+        "x ∈ A means x belongs to A; x ∉ A means it does not.",
+        "N, W, Z, Q, R and C are the standard number sets used throughout mathematics."
+      ],
+      "explanations": {
+        "beginner": "Think of a set like a box. You put things inside the box. The rule is simple — you know exactly what's in the box and what isn't. {1, 2, 3} is a box with three numbers. \"All big numbers\" is too vague to be a box, because you can't decide where big starts.",
+        "intermediate": "A set groups objects together based on a clear rule. The key requirement is that membership must always be decidable — for any object, we can say definitively yes or no. This is why subjective categories like \"tall people\" or \"good music\" don't form proper sets, while precise categories like \"even numbers less than 10\" do.",
+        "advanced": "A set is defined by the axiom of extensionality — two sets are equal if and only if they have the same elements. The \"well-defined\" requirement reflects the need for a crisp membership predicate: given any object x and set A, exactly one of x ∈ A or x ∉ A holds. Ambiguous predicates (like \"talented\") fail this criterion and do not define sets in ZFC set theory."
+      },
+      "terms": {
+        "set": "A well-defined collection of distinct objects. The objects are called elements or members.",
+        "element": "An object that belongs to a set.",
+        "well-defined": "A property is well-defined when membership can be determined with total certainty — no ambiguity or opinion involved."
+      }
+    },
+    {
+      "id": "ch2",
+      "number": 2,
+      "title": "Representation of Sets",
+      "subtitle": "Roster, rule, and set-builder notation",
+      "page": 5,
+      "intro": "A set can be written down in two standard ways: the Roster (Tabular) Form and the Set-Builder Form. Both describe exactly the same set — they are just different notations for the same idea, and you should be comfortable converting between them.",
+      "sections": [
+        {
+          "heading": "2.1 Roster Form (Tabular Form)",
+          "type": "text",
+          "body": "In roster form, the elements of a set are listed out individually inside curly braces, separated by commas. The order of listing does not matter, and no element is ever repeated."
+        },
+        {
+          "heading": "Example 2.1",
+          "type": "example",
+          "body": "The set of vowels in English: V = {a, e, i, o, u}\nThe set of natural numbers less than 6: A = {1, 2, 3, 4, 5}\nFor an infinite set, we use dots (…) to show the pattern continues: N = {1, 2, 3, 4, …}"
+        },
+        {
+          "heading": "2.2 Set-Builder Form (Rule Method)",
+          "type": "definition",
+          "term": "Set-builder form",
+          "body": "A = {x: x has property P}, read as \"A is the set of all x such that x has property P.\" The symbol ':' (or sometimes '│') is read as 'such that'."
+        },
+        {
+          "heading": "Example 2.2",
+          "type": "example",
+          "body": "A = {x: x is a natural number less than 6} → A = {1, 2, 3, 4, 5}\nB = {x: x ∈ N, x is even} → B = {2, 4, 6, 8, …}\nC = {x: x is a letter in the word 'SCHOOL'} → C = {S, C, H, O, L} (repeated letters are written only once)"
+        },
+        {
+          "heading": "2.3 Converting Between the Two Forms",
+          "type": "text",
+          "body": "Every set-builder description can be converted into a roster list, and vice versa. This skill is tested often, both in written exams and in the viva."
+        },
+        {
+          "heading": "Example 2.3 — Set-Builder to Roster",
+          "type": "example",
+          "body": "Write P = {x: x is a perfect square, x ≤ 30} in roster form.\nSolution: the perfect squares up to 30 are 1, 4, 9, 16, 25. So, P = {1, 4, 9, 16, 25}."
+        },
+        {
+          "heading": "Example 2.4 — Roster to Set-Builder",
+          "type": "example",
+          "body": "Write Q = {2, 4, 6, 8, 10} in set-builder form.\nSolution: every element is an even natural number, and none exceeds 10. So, Q = {x: x is an even natural number, x ≤ 10}."
+        }
+      ],
+      "recap": [
+        "Roster form lists elements individually: A = {1, 2, 3}.",
+        "Set-builder form states a defining rule: A = {x: x has property P}.",
+        "Both forms describe the same set — choose whichever is more convenient, or convert as required."
+      ],
+      "explanations": {
+        "beginner": "Roster form is like writing a guest list: \"Alice, Bob, Charlie.\" Set-builder form is like writing an invitation rule: \"Everyone whose name starts with a vowel.\" Both describe who's coming — just in different ways.",
+        "intermediate": "Roster form works well for small or clearly patterned sets. Set-builder form is more powerful because it can describe infinite sets or sets defined by complex rules without listing every element. Converting between them means either applying the rule to generate elements, or finding the common rule that all listed elements share.",
+        "advanced": "Set-builder notation uses a predicate logic formula: {x ∈ D : P(x)} where D is the domain and P is the predicate. This is the basis of the axiom schema of specification in ZFC — you can only build a set by restricting an existing set with a predicate, not by unrestricted comprehension (which leads to Russell's paradox)."
+      },
+      "terms": {
+        "roster form": "Elements are listed individually inside curly braces, separated by commas.",
+        "set-builder form": "States a common rule that all elements satisfy: A = {x : x has property P}."
+      }
+    },
+    {
+      "id": "ch3",
+      "number": 3,
+      "title": "Types of Sets",
+      "subtitle": "The subtle power of nothing",
+      "page": 7,
+      "intro": "Sets are classified into several standard types based on the number and nature of their elements, or based on how they relate to other sets. Knowing these names precisely is essential for both written answers and the viva.",
+      "sections": [
+        {
+          "heading": "3.1 Based on the number of elements",
+          "type": "definition",
+          "term": "Empty Set (Null Set / Void Set)",
+          "body": "A set containing no elements at all, denoted ∅ or { }. Example: {x : x is a month with 32 days} = ∅.",
+          "note": "{∅} and {0} are NOT empty sets — each contains exactly one element, so they are singleton sets."
+        },
+        {
+          "heading": "Singleton Set",
+          "type": "definition",
+          "term": "Singleton Set",
+          "body": "A set containing exactly one element. Example: {5}, or {x : x is an even prime number} = {2}."
+        },
+        {
+          "heading": "Finite Set",
+          "type": "definition",
+          "term": "Finite Set",
+          "body": "A set whose elements can be completely counted — the counting process comes to an end. Example: the set of days in a week has 7 elements."
+        },
+        {
+          "heading": "Infinite Set",
+          "type": "definition",
+          "term": "Infinite Set",
+          "body": "A set whose elements cannot be completely counted — the listing never ends. Example: the set of natural numbers N."
+        },
+        {
+          "heading": "3.2 Based on comparison with other sets",
+          "type": "definition",
+          "term": "Equal Sets",
+          "body": "Two Sets A and B are equal (A = B) if they contain exactly the same elements, regardless of order or repetition. Example: {1, 2, 3} = {3, 1, 2}."
+        },
+        {
+          "heading": "Equivalent Sets",
+          "type": "definition",
+          "term": "Equivalent Sets",
+          "body": "Two sets are equivalent if they have the same number of elements (the same cardinality), even if the actual elements are different. Example: {1, 2, 3} and {x, y, z} are equivalent but not equal."
+        },
+        {
+          "heading": "Subset (⊆)",
+          "type": "definition",
+          "term": "Subset (⊆)",
+          "body": "A is a subset of B, written A ⊆ B, if every element of A is also an element of B. Every set is a subset of itself, and ∅ is a subset of every set."
+        },
+        {
+          "heading": "Proper Subset (⊂)",
+          "type": "definition",
+          "term": "Proper Subset (⊂)",
+          "body": "A is a proper subset of B, written A ⊂ B, if A ⊆ B and A ≠ B — that is, B contains at least one element not found in A."
+        },
+        {
+          "heading": "Universal Set (U)",
+          "type": "definition",
+          "term": "Universal Set (U)",
+          "body": "The set containing all objects relevant to a particular discussion. Every other set being discussed is treated as a subset of U. U is chosen based on context and is not fixed."
+        },
+        {
+          "heading": "Power Set P(A)",
+          "type": "definition",
+          "term": "Power Set P(A)",
+          "body": "The set of all possible subsets of A, including ∅ and A itself. If A has n elements, P(A) has exactly 2ⁿ elements."
+        },
+        {
+          "heading": "Example 3.1 — Power Set",
+          "type": "example",
+          "body": "Let A = {1, 2}. Since n(A) = 2, the power set has 2² = 4 elements:\nP(A) = {∅, {1}, {2}, {1, 2}}\nInterpretation: each subset corresponds to a choice of \"include or exclude\" for every element of A."
+        },
+        {
+          "heading": "Summary Table",
+          "type": "table",
+          "columns": ["Type", "One-line definition", "Example"],
+          "rows": [
+            ["Empty Set", "No elements", "∅"],
+            ["Singleton", "Exactly one element", "{2}"],
+            ["Finite Set", "Countable elements", "Days of a week"],
+            ["Infinite Set", "Uncountable elements", "N = {1,2,3,…}"],
+            ["Equal Sets", "Identical elements", "{1,2}={2,1}"],
+            ["Equivalent Sets", "Same element count", "{1,2}↔{x,y}"],
+            ["Subset", "A ⊆ B", "{1,2}⊆{1,2,3}"],
+            ["Proper Subset", "A ⊂ B, A≠B", "{1,2}⊂{1,2,3}"],
+            ["Power Set", "All subsets of A", "│P(A)│ = 2ⁿ"],
+            ["Universal Set", "Everything under discussion", "U = {1,…,10}"]
+          ]
+        }
+      ],
+      "recap": [
+        "Empty, singleton, finite and infinite sets are classified by how many elements they contain.",
+        "Equal sets share every element; equivalent sets merely share a count.",
+        "A ⊆ B allows A = B; a proper subset A ⊂ B does not.",
+        "A power set of an n-element set always has 2ⁿ elements, including ∅ and the set itself."
+      ],
+      "explanations": {
+        "beginner": "Think of equal sets as two identical shopping lists — same items, same quantity, just written in different order. Equivalent sets are like two shopping lists with the same number of items, but the items themselves are different. The power set is every possible combination of items you could pick from the list.",
+        "intermediate": "Each type of set answers a different question. Empty/singleton/finite/infinite ask 'how many elements?' Equal/equivalent ask 'how do two sets compare?' Subset/proper subset ask 'is one set contained in another?' The power set collects every possible subset into one new set — its size grows exponentially (2ⁿ) because each element is independently in-or-out.",
+        "advanced": "The power set P(A) has exactly 2ⁿ elements because each element of A independently contributes a binary choice (include/exclude). This is a bijection between subsets of A and binary strings of length n. Cantor's theorem proves |P(A)| > |A| for any set A — even infinite ones — establishing the existence of a strict hierarchy of infinite cardinalities."
+      },
+      "terms": {
+        "disjoint": "Two sets that share no elements at all.",
+        "power set": "The set of all subsets of a given set, including the empty set and the set itself.",
+        "cardinality": "The number of elements in a set, written n(A) or |A|."
+      }
+    },
+    {
+      "id": "ch4",
+      "number": 4,
+      "title": "Venn Diagrams",
+      "subtitle": "Visualising set relationships",
+      "page": 10,
+      "intro": "Sets are abstract, but our brains are very good at understanding pictures. A Venn diagram is a way of drawing sets so that their relationships become immediately visible. The idea is credited to the British logician John Venn, who popularised these diagrams in the 1880s.",
+      "sections": [
+        {
+          "heading": "4.1 How a Venn Diagram Is Built",
+          "type": "list",
+          "list": [
+            "A rectangle represents the universal set U — everything under discussion.",
+            "Closed curves (usually circles) drawn inside the rectangle represent individual sets.",
+            "Overlapping regions between circles represent elements shared by those sets.",
+            "Individual elements can be marked as dots or labels inside the appropriate region."
+          ]
+        },
+        {
+          "heading": "Worked Diagram",
+          "type": "text",
+          "body": "In the diagram, A = {1, 2, 3} and B = {2, 4, 6}. Element 2 sits in the overlapping region because it belongs to both sets, while 1 and 3 sit only inside A, and 4 and 6 sit only inside B.",
+          "caption": "Figure 4.1 — A ∩ B = {2}; the elements 1 and 3 belong only to A, while 4 and 6 belong only to B."
+        },
+        {
+          "heading": "4.2 Why Venn Diagrams Are Useful",
+          "type": "list",
+          "list": [
+            "They make abstract set operations (union, intersection, difference, complement) visually obvious — you can literally see the answer.",
+            "They help verify logical statements and the laws of set algebra covered in Chapter 6.",
+            "They are the standard tool for solving counting word problems, like the survey-style questions in Chapter 7."
+          ]
+        }
+      ],
+      "recap": [
+        "A Venn diagram uses a rectangle for the universal set U and circles for individual sets.",
+        "Overlap between circles represents shared (common) elements.",
+        "Venn diagrams turn abstract set operations into something you can see at a glance."
+      ],
+      "explanations": {
+        "beginner": "A Venn diagram is just a picture of groups. Draw two circles — anything in both circles overlaps in the middle. It's the same idea as a friend-group photo where some friends know each other from two different clubs.",
+        "intermediate": "Venn diagrams translate set algebra into geometry. Union is the total shaded area of both circles; intersection is only the overlapping region; difference is one circle with the overlap removed; complement is everything outside a circle but inside the rectangle (U).",
+        "advanced": "Venn diagrams are a special case of Euler diagrams and provide a complete visual representation for up to 3 sets (all 2ⁿ possible regions are representable with n circles in general position). Beyond 3 sets, standard circles cannot represent all regions, requiring ellipses or more complex curves — this is a known result in combinatorial topology."
+      },
+      "terms": {
+        "venn diagram": "A diagram using overlapping circles inside a rectangle to visually represent relationships between sets.",
+        "universal set": "The rectangle in a Venn diagram, representing everything under discussion."
+      }
+    },
+    {
+      "id": "ch5",
+      "number": 5,
+      "title": "Operations on Sets",
+      "subtitle": "Combining and comparing collections",
+      "page": 11,
+      "intro": "Just as numbers can be combined using +, − and ×, sets can be combined using their own operations. Throughout this chapter we will use two running examples: A = {1, 2, 3} and B = {3, 4, 5}.",
+      "sections": [
+        {
+          "heading": "5.1 Union (∪)",
+          "type": "definition",
+          "term": "Union",
+          "body": "A ∪ B is the set of all elements that are in A, or in B, or in both. A ∪ B = {x : x ∈ A or x ∈ B}."
+        },
+        {
+          "heading": "Example 5.1",
+          "type": "example",
+          "body": "A = {1, 2, 3}, B = {3, 4, 5}\nA ∪ B = {1, 2, 3, 4, 5}\nInterpretation: the union simply merges everything from both sets into one, counting any shared element only once."
+        },
+        {
+          "heading": "5.2 Intersection (∩)",
+          "type": "definition",
+          "term": "Intersection",
+          "body": "A ∩ B is the set of all elements common to both A and B. A ∩ B = {x : x ∈ A and x ∈ B}."
+        },
+        {
+          "heading": "Example 5.2",
+          "type": "example",
+          "body": "A = {1, 2, 3}, B = {3, 4, 5}\nA ∩ B = {3}\nInterpretation: 3 is the only element the two sets share."
+        },
+        {
+          "heading": "5.3 Difference (−)",
+          "type": "definition",
+          "term": "Difference",
+          "body": "A − B is the set of elements that are in A but not in B. A − B = {x : x ∈ A and x ∉ B}."
+        },
+        {
+          "heading": "Example 5.3",
+          "type": "example",
+          "body": "A = {1, 2, 3}, B = {3, 4, 5}\nA − B = {1, 2} and B − A = {4, 5}\nInterpretation: A − B keeps only what is unique to A; notice A − B ≠ B − A in general — set difference is not commutative."
+        },
+        {
+          "heading": "5.4 Complement (A′)",
+          "type": "definition",
+          "term": "Complement",
+          "body": "For a set A within a universal set U, the complement A′ (also written Aᶜ) is everything in U that is not in A. A′ = {x: x ∈ U and x ∉ A} = U − A."
+        },
+        {
+          "heading": "Example 5.4",
+          "type": "example",
+          "body": "U = {1, 2, 3, …, 10}, A = {2, 4, 6, 8, 10}\nA′ = {1, 3, 5, 7, 9}\nInterpretation: A′ is everything \"left over\" in the universal set once A has been removed."
+        },
+        {
+          "heading": "5.5 Quick Reference Table",
+          "type": "table",
+          "columns": ["Operation", "Notation", "Meaning", "Example (A={1,2,3}, B={3,4,5})"],
+          "rows": [
+            ["Union", "A ∪ B", "In A, or B, or both", "{1,2,3,4,5}"],
+            ["Intersection", "A ∩ B", "In both A and B", "{3}"],
+            ["Difference", "A − B", "In A but not B", "{1,2}"],
+            ["Difference", "B − A", "In B but not A", "{4,5}"],
+            ["Complement", "A′", "In U but not A", "depends on U"]
+          ]
+        }
+      ],
+      "recap": [
+        "Union (∪) combines everything; intersection (∩) keeps only what is shared.",
+        "Difference A − B keeps elements unique to A; it is not the same as B − A.",
+        "Complement A′ = U − A depends on which universal set U has been chosen.",
+        "A ∩ B = ∅ means the sets are disjoint — no elements in common."
+      ],
+      "explanations": {
+        "beginner": "Union = \"or\" (everything). Intersection = \"and\" (only what's shared). Difference = \"but not\" (what's left after removing). Complement = \"everything else.\" If you remember these four words, you remember the four operations.",
+        "intermediate": "Each operation answers a different combining question. Union merges two groups into one. Intersection isolates only the overlap. Difference removes one group's elements from another. Complement flips a set relative to everything possible (U). Notice that difference and complement are related: A′ = U − A.",
+        "advanced": "Set operations form a Boolean algebra on P(U). Union and intersection are associative, commutative, and distributive over each other. The complement is an involution (A″ = A). Together, (P(U), ∪, ∩, ′, ∅, U) forms a complemented distributive lattice — equivalently, a Boolean algebra — which is the algebraic foundation for propositional logic and digital circuit design."
+      },
+      "terms": {
+        "union": "A ∪ B — all elements in A, B, or both.",
+        "intersection": "A ∩ B — elements common to both A and B.",
+        "complement": "A′ — everything in the universal set U that is not in A."
+      }
+    },
+    {
+      "id": "ch6",
+      "number": 6,
+      "title": "Laws of Algebra of Sets",
+      "subtitle": "Commutative, distributive, De Morgan's, and more",
+      "page": 15,
+      "intro": "Just as ordinary numbers obey rules like the commutative and distributive laws, set operations obey a parallel set of laws. These are extremely useful for simplifying complicated set expressions, and they are a favourite topic in viva questioning.",
+      "sections": [
+        {
+          "heading": "The Ten Laws",
+          "type": "table",
+          "columns": ["#", "Law", "Statement"],
+          "rows": [
+            ["1", "Commutative Law", "A ∪ B = B ∪ A  ·  A ∩ B = B ∩ A"],
+            ["2", "Associative Law", "(A∪B)∪C = A∪(B∪C)  ·  (A∩B)∩C = A∩(B∩C)"],
+            ["3", "Distributive Law", "A∪(B∩C) = (A∪B)∩(A∪C)"],
+            ["4", "Distributive Law", "A∩(B∪C) = (A∩B)∪(A∩C)"],
+            ["5", "Identity Law", "A ∪ ∅ = A  ·  A ∩ U = A"],
+            ["6", "Complement Law", "A ∪ A′ = U  ·  A ∩ A′ = ∅"],
+            ["7", "Idempotent Law", "A ∪ A = A  ·  A ∩ A = A"],
+            ["8", "Involution Law", "(A′)′ = A"],
+            ["9", "De Morgan's Law", "(A ∪ B)′ = A′ ∩ B′"],
+            ["10", "De Morgan's Law", "(A ∩ B)′ = A′ ∪ B′"]
+          ]
+        },
+        {
+          "heading": "6.1 A Closer Look at De Morgan's Laws",
+          "type": "text",
+          "body": "De Morgan's Laws are the ones most often asked about in a viva, so they are worth understanding rather than memorising. In words: the complement of a union equals the intersection of the individual complements, and the complement of an intersection equals the union of the individual complements."
+        },
+        {
+          "heading": "Example 6.1",
+          "type": "example",
+          "body": "U = {1,…,10}, A = {1,2,3,4}, B = {3,4,5,6}\nA ∪ B = {1,2,3,4,5,6} → (A∪B)′ = {7,8,9,10}\nA′ = {5,6,7,8,9,10}, B′ = {1,2,7,8,9,10} → A′∩B′ = {7,8,9,10}\nInterpretation: both routes give the same answer, {7,8,9,10}, confirming the law."
+        }
+      ],
+      "recap": [
+        "Commutative, associative and distributive laws mirror the familiar laws of arithmetic.",
+        "A ∪ A′ = U and A ∩ A′ = ∅ connect a set to its own complement.",
+        "De Morgan's Laws swap '∪' with '∩' (and vice versa) whenever a complement is applied to a combined set."
+      ],
+      "explanations": {
+        "beginner": "De Morgan's Laws are like a grammar rule: when you push a \"NOT\" inside a bracket, every \"OR\" flips to \"AND\" and every \"AND\" flips to \"OR.\" Think of it as the complement \"distributing\" through the bracket and flipping the operation.",
+        "intermediate": "These laws let you simplify or rewrite complex set expressions systematically. The identity and complement laws act like the mathematical equivalents of \"adding zero\" or \"multiplying by one.\" De Morgan's Laws are especially useful when you need to find what's NOT in a combined set without first computing the combination.",
+        "advanced": "These laws hold in any complemented distributive lattice (Boolean algebra), not just for sets. They are the basis for simplifying logical circuits: NOT(A OR B) = (NOT A) AND (NOT B) is identical in structure. Augustus De Morgan proved them in the 1840s; they form the backbone of propositional logic and are used in database query optimization to push negations inside compound predicates."
+      },
+      "terms": {
+        "de morgan's laws": "(A∪B)′ = A′∩B′ and (A∩B)′ = A′∪B′. Complementing a union/intersection swaps it for the intersection/union of the individual complements."
+      }
+    },
+    {
+      "id": "ch7",
+      "number": 7,
+      "title": "Cardinal Number of a Set",
+      "subtitle": "Counting elements and the union formula",
+      "page": 16,
+      "intro": "The cardinal number of a set is simply a count of how many distinct elements it contains — and a powerful formula lets us count without double-counting.",
+      "sections": [
+        {
+          "heading": "Definition",
+          "type": "definition",
+          "term": "Cardinal Number (Cardinality)",
+          "body": "The cardinal number of a finite set A, written n(A) or │A│, is simply the number of distinct elements it contains."
+        },
+        {
+          "heading": "Example 7.1",
+          "type": "example",
+          "body": "A = {2, 4, 6, 8} → n(A) = 4"
+        },
+        {
+          "heading": "7.1 The Union-Cardinality Formula",
+          "type": "text",
+          "body": "For any two finite sets A and B:\nn(A ∪ B) = n(A) + n(B) − n(A ∩ B)\nWhy subtract n(A ∩ B)? Adding n(A) and n(B) directly counts every shared element twice — once as part of A, once as part of B. Subtracting n(A ∩ B) removes that double-count exactly once, leaving each element counted only once overall.\nIf A and B are disjoint (A ∩ B = ∅), the formula simplifies to n(A ∪ B) = n(A) + n(B), since there is nothing to double-count.\nFor three finite sets, the formula extends to:\nn(A∪B∪C) = n(A)+n(B)+n(C) − n(A∩B) − n(B∩C) − n(A∩C) + n(A∩B∩C)"
+        },
+        {
+          "heading": "7.2 Worked Word Problem",
+          "type": "example",
+          "body": "In a class of 50 students, 30 like Mathematics, 25 like science, and 15 like both subjects. How many students like at least one of the two subjects? How many like neither?\nSolution: Let M = students who like Mathematics, S = students who like science. n(M) = 30, n(S) = 25, n(M ∩ S) = 15\nn(M ∪ S) = 30 + 25 − 15 = 40\nStudents who like neither = 50 − 40 = 10\nInterpretation: 40 of the 50 students like at least one subject, which leaves exactly 10 students who like neither Mathematics nor Science."
+        }
+      ],
+      "recap": [
+        "n(A) is the count of distinct elements in a finite set A.",
+        "n(A∪B) = n(A) + n(B) − n(A∩B) — the subtraction corrects for double-counting shared elements.",
+        "For disjoint sets, n(A∪B) = n(A) + n(B).",
+        "'Neither' word problems are solved as: total − n(A∪B)."
+      ],
+      "explanations": {
+        "beginner": "Imagine counting people at a party by counting those wearing hats, then those wearing scarves. If some people wear both, you've counted them twice. You fix this by subtracting the \"both\" group once. That's exactly the formula: n(A ∪ B) = n(A) + n(B) − n(A ∩ B).",
+        "intermediate": "This formula, called inclusion-exclusion, is the standard tool for survey-style word problems. Always identify n(A), n(B), and n(A∩B) first. For 'neither' questions, subtract n(A∪B) from the total population. For three-set problems, the formula extends with alternating addition and subtraction of every possible overlap.",
+        "advanced": "This is the inclusion-exclusion principle for two sets. It generalises to n sets: n(A₁∪…∪Aₙ) = Σ|Aᵢ| − Σ|Aᵢ∩Aⱼ| + Σ|Aᵢ∩Aⱼ∩Aₖ| − … The alternating signs correct for progressively finer levels of over-counting. The general formula has 2ⁿ−1 terms and is a cornerstone of combinatorics and probability theory."
+      },
+      "terms": {
+        "cardinality": "n(A) or |A| — the number of distinct elements in a finite set.",
+        "inclusion-exclusion": "The principle that n(A∪B) = n(A) + n(B) − n(A∩B), correcting for double-counted shared elements."
+      }
+    },
+    {
+      "id": "ch8",
+      "number": 8,
+      "title": "Applications of Sets in Real Life",
+      "subtitle": "Databases, probability, biology and logic",
+      "page": 17,
+      "intro": "Set theory is not just an abstract exercise — it quietly powers a huge amount of the technology and reasoning we use every day.",
+      "sections": [
+        {
+          "heading": "Real-World Applications",
+          "type": "list",
+          "list": [
+            "Computer Science & Databases: Search engines return results that are effectively the intersection of the sets of pages matching each keyword; relational databases use union, intersection and difference to combine query results.",
+            "Probability Theory: Every probability problem begins with a sample space (a set) and events (subsets of it); the formula P(A∪B) mirrors the cardinality formula from Chapter 7 exactly.",
+            "Statistics & Market Surveys: Researchers use Venn diagrams to analyse overlapping customer preferences — exactly like the Mathematics/Science example in Chapter 7.",
+            "Logical Reasoning: Venn diagrams are a standard tool for solving classification and syllogism puzzles in competitive exams.",
+            "Everyday Planning: Building a combined guest list (union of two friend groups) or finding a common free time slot (intersection of availability) are set operations we perform intuitively.",
+            "Biological Classification: Species are classified into nested sets — Kingdom ⊃ Phylum ⊃ Class ⊃ Order ⊃ Family ⊃ Genus ⊃ Species — directly mirroring the subset relationship from Chapter 3.",
+            "Digital Logic Circuits: The logic gates AND, OR and NOT correspond directly to the set operations intersection, union and complement."
+          ]
+        }
+      ],
+      "recap": [
+        "Set operations underpin search engines, databases, and probability theory.",
+        "Venn diagrams are a practical tool in statistics, surveys, and logical-reasoning problems.",
+        "Biological classification and digital logic circuits are both, structurally, applications of set theory."
+      ],
+      "explanations": {
+        "beginner": "Sets are hiding everywhere in daily life — every time you filter search results, plan a group hangout, or sort things into categories, you're doing set theory without realising it.",
+        "intermediate": "Set theory provides the underlying structure for many fields. In databases, SQL's JOIN, UNION, and INTERSECT operations are direct implementations of set operations. In probability, every event is treated as a set, and probability rules mirror the cardinality formulas exactly.",
+        "advanced": "Formally, relational databases are built on relational algebra, whose core operations (union, intersection, difference, Cartesian product, selection, projection) are set-theoretic. Probability spaces are measure-theoretic extensions of naive set theory, replacing cardinality with a measure function. Digital logic circuits are physical realisations of Boolean algebra, which is isomorphic to the algebra of sets."
+      },
+      "terms": {}
+    },
+    {
+      "id": "ch9",
+      "number": 9,
+      "title": "Solved Examples",
+      "subtitle": "Five fully worked problems from start to finish",
+      "page": 18,
+      "intro": "This chapter brings every idea from the book together in five fully worked examples. Each one ends with a short interpretation line explaining what the final answer actually means — the skill most often tested in a viva.",
+      "sections": [
+        {
+          "heading": "Example 9.1 — Set-builder to Roster Form",
+          "type": "example",
+          "body": "Write A = {x: x ∈ Z, −3 ≤ x < 3} in roster form.\nSolution: the integers from −3 up to (but not including) 3 are −3, −2, −1, 0, 1, 2.\nA = {−3, −2, −1, 0, 1, 2}\nInterpretation: the set contains exactly six integers, and the strict inequality '< 3' is what excludes 3 itself."
+        },
+        {
+          "heading": "Example 9.2 — Power Set",
+          "type": "example",
+          "body": "List all the elements of the power set of B = {p, q, r}.\nSolution: n(B) = 3, so P(B) has 2³ = 8 elements:\nP(B) = {∅, {p}, {q}, {r}, {p,q}, {p,r}, {q,r}, {p,q,r}}\nInterpretation: each of the 8 subsets corresponds to a different combination of including or excluding p, q and r."
+        },
+        {
+          "heading": "Example 9.3 — Union and Intersection in Context",
+          "type": "example",
+          "body": "In a class, C = {Aman, Riya, Karan, Neha, Sanya} play Cricket, and F = {Riya, Karan, Vikram, Zoya} play Football. Find C ∪ F and C ∩ F.\nSolution: C ∪ F = {Aman, Riya, Karan, Neha, Sanya, Vikram, Zoya} → n(C∪F) = 7\nC ∩ F = {Riya, Karan} → n(C∩F) = 2\nInterpretation: 7 students play at least one of the two sports, and exactly 2 of them (Riya and Karan) play both."
+        },
+        {
+          "heading": "Example 9.4 — Complement in Context",
+          "type": "example",
+          "body": "U = {1, 2, …, 20}. Let A be the set of multiples of 3 in U. Find A′.\nSolution: A = {3, 6, 9, 12, 15, 18}\nA′ = {1,2,4,5,7,8,10,11,13,14,16,17,19,20} → n(A′) = 14\nInterpretation: A′ contains every number from 1 to 20 that is not a multiple of 3."
+        },
+        {
+          "heading": "Example 9.5 — Cardinality Word Problem",
+          "type": "example",
+          "body": "In a survey of 60 people, 35 like tea, 30 like coffee, and 15 like both. How many like neither?\nSolution: n(T∪C) = 35 + 30 − 15 = 50\nNeither = 60 − 50 = 10\nInterpretation: 50 of the 60 people surveyed drink at least one of the two beverages, leaving 10 who drink neither."
+        }
+      ],
+      "recap": [],
+      "explanations": {
+        "beginner": "This chapter is all practice — no new ideas. Go through each problem and try to solve it yourself before reading the solution.",
+        "intermediate": "These five problems combine multiple concepts from earlier chapters — notice how each one asks you to convert notation, apply a formula, or interpret a real-world context using set language.",
+        "advanced": "These worked problems function as a diagnostic: if you can solve each one and clearly explain the interpretation line, you have functional command of the chapter material covered so far."
+      },
+      "terms": {}
+    },
+    {
+      "id": "ch10",
+      "number": 10,
+      "title": "Summary — Key Takeaways",
+      "subtitle": "Chapter-by-chapter revision",
+      "page": 20,
+      "intro": "A condensed, chapter-by-chapter revision of everything covered in this book.",
+      "sections": [
+        {
+          "heading": "What Is a Set?",
+          "type": "text",
+          "body": "A well-defined collection of distinct elements; membership is written x ∈ A or x ∉ A."
+        },
+        {
+          "heading": "Representation",
+          "type": "text",
+          "body": "Sets are written in Roster Form (elements listed) or Set-Builder Form (a defining rule)."
+        },
+        {
+          "heading": "Types of Sets",
+          "type": "text",
+          "body": "Empty, singleton, finite, infinite, equal, equivalent, subset, proper subset, power set, and universal set."
+        },
+        {
+          "heading": "Venn Diagrams",
+          "type": "text",
+          "body": "Rectangles represent U; circles represent sets; overlaps represent shared elements."
+        },
+        {
+          "heading": "Operations",
+          "type": "text",
+          "body": "Union (∪), intersection (∩), difference (−), and complement (′) combine or restrict sets."
+        },
+        {
+          "heading": "Laws of Set Algebra",
+          "type": "text",
+          "body": "Commutative, associative, distributive, identity, complement and De Morgan's laws."
+        },
+        {
+          "heading": "Cardinal Number",
+          "type": "text",
+          "body": "n(A) counts elements; n(A∪B) = n(A)+n(B)−n(A∩B) avoids double-counting."
+        },
+        {
+          "heading": "Applications",
+          "type": "text",
+          "body": "Databases, probability, statistics, logical reasoning, biology, and digital logic all rely on sets."
+        }
+      ],
+      "recap": [],
+      "explanations": {
+        "beginner": "This page is your one-stop revision sheet. If you can explain every line here in your own words, you understand the whole book.",
+        "intermediate": "Use this summary as a self-test: cover the right-hand explanation and see if you can recall it from the heading alone.",
+        "advanced": "This summary maps directly onto the axiomatic structure of naive set theory — membership, representation, classification, visualisation, operations, algebraic laws, measure (cardinality), and application domains."
+      },
+      "terms": {}
+    },
+    {
+      "id": "ch11",
+      "number": 11,
+      "title": "Viva-Voce Preparation",
+      "subtitle": "15 examiner questions with model answers",
+      "page": 21,
+      "intro": "Fifteen questions an examiner is likely to ask about this topic, each with a short, confident model answer. Read through these until you can answer them in your own words without looking.",
+      "sections": [
+        {
+          "heading": "Q1. What is a set?",
+          "type": "qa",
+          "body": "A well-defined collection of distinct objects, called elements, treated as a single entity. 'Well-defined' means membership can always be decided with certainty."
+        },
+        {
+          "heading": "Q2. Give an example of a collection that is NOT a set in the mathematical sense.",
+          "type": "qa",
+          "body": "\"The collection of the best cricketers in the world\" is not a set, because 'best' is subjective — a valid set needs an objective, unambiguous rule."
+        },
+        {
+          "heading": "Q3. What is the difference between a subset and a proper subset?",
+          "type": "qa",
+          "body": "A ⊆ B allows A to equal B. A proper subset, A ⊂ B, additionally requires A ≠ B — B must contain at least one element not in A."
+        },
+        {
+          "heading": "Q4. If a set has n elements, how many elements does its power set have?",
+          "type": "qa",
+          "body": "2ⁿ. Each element is either included or excluded from a given subset, giving 2 choices per element."
+        },
+        {
+          "heading": "Q5. State De Morgan's Laws.",
+          "type": "qa",
+          "body": "(A∪B)′ = A′∩B′, and (A∩B)′ = A′∪B′ — complementing a union/intersection swaps it for the intersection/union of the complements."
+        },
+        {
+          "heading": "Q6. What is the difference between equal sets and equivalent sets?",
+          "type": "qa",
+          "body": "Equal sets have exactly the same elements. Equivalent sets only need the same number of elements — the elements themselves can differ."
+        },
+        {
+          "heading": "Q7. Why is the empty set considered a subset of every set?",
+          "type": "qa",
+          "body": "A ⊆ B fails only if some element of A is missing from B. Since ∅ has no elements, this can never happen, so ∅ ⊆ A holds vacuously for every A."
+        },
+        {
+          "heading": "Q8. If A ∩ B = ∅, what does that tell you about A and B?",
+          "type": "qa",
+          "body": "A and B share no elements at all — they are disjoint sets, and their Venn-diagram circles would not overlap."
+        },
+        {
+          "heading": "Q9. Who is credited with introducing Venn diagrams?",
+          "type": "qa",
+          "body": "The British logician John Venn, who popularised them in the 1880s as a way to visualise sets and their relationships."
+        },
+        {
+          "heading": "Q10. What is the formula for n(A∪B), and why do we subtract n(A∩B)?",
+          "type": "qa",
+          "body": "n(A∪B) = n(A)+n(B)−n(A∩B). Adding n(A) and n(B) counts shared elements twice, so subtracting n(A∩B) removes the double-count."
+        },
+        {
+          "heading": "Q11. Is {0} the same as ∅?",
+          "type": "qa",
+          "body": "No. {0} is a singleton set with one element (the number 0); ∅ has no elements at all. Their cardinalities differ: 1 versus 0."
+        },
+        {
+          "heading": "Q12. What is the difference between A−B and B−A?",
+          "type": "qa",
+          "body": "A−B keeps elements found in A but not B; B−A keeps elements found in B but not A. In general the two sets are different — difference is not commutative."
+        },
+        {
+          "heading": "Q13. Give one real-life example of the intersection of two sets.",
+          "type": "qa",
+          "body": "The set of students who play both cricket and football is the intersection of 'students who play cricket' and 'students who play football.'"
+        },
+        {
+          "heading": "Q14. What is a universal set, and is it fixed?",
+          "type": "qa",
+          "body": "U is the set containing every object relevant to a discussion. It is not fixed for all problems — it is chosen based on context."
+        },
+        {
+          "heading": "Q15. If A ⊆ B and B ⊆ A, what can you conclude?",
+          "type": "qa",
+          "body": "A = B, since each set must contain every element of the other."
+        }
+      ],
+      "recap": [],
+      "explanations": {
+        "beginner": "Read each answer out loud a few times. Then cover the answer and try to say it yourself, in your own words.",
+        "intermediate": "Group these questions by topic (definitions, laws, formulas, history) and test yourself topic by topic rather than in order.",
+        "advanced": "These questions probe conceptual understanding, not just recall — notice how several (Q7, Q11, Q12) require you to reason from definitions rather than quote a memorised fact."
+      },
+      "terms": {}
+    },
+    {
+      "id": "ch12",
+      "number": 12,
+      "title": "References",
+      "subtitle": "Sources and further reading",
+      "page": 23,
+      "intro": "This digital book presents standard, well-established introductory set theory as taught at the higher-secondary level. The following sources were used as a general guide.",
+      "sections": [
+        {
+          "heading": "Sources",
+          "type": "list",
+          "list": [
+            "NCERT, Mathematics Textbook for Class XI, Chapter 1: \"Sets,\" National Council of Educational Research and Training, New Delhi.",
+            "R. D. Sharma, Mathematics for Class XI, Dhanpat Rai Publications.",
+            "Standard undergraduate references on set theory and discrete mathematics, for further reading on power sets, cardinality, and Venn-diagram applications."
+          ]
+        }
+      ],
+      "recap": [],
+      "explanations": {
+        "beginner": "These are the books this text draws from — good next reads if you want more practice problems.",
+        "intermediate": "NCERT and R.D. Sharma are the standard references for higher-secondary set theory in the Indian curriculum.",
+        "advanced": "For deeper study beyond this book, look into undergraduate discrete mathematics texts covering axiomatic (ZFC) set theory, cardinal and ordinal numbers, and the foundations of mathematical logic."
+      },
+      "terms": {}
+    }
+  ]
+}

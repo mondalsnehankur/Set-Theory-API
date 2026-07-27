@@ -1,0 +1,299 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>AI Set Theory — Interactive Digital Book</title>
+<link rel="stylesheet" href="css/style.css"/>
+<link rel="stylesheet"
+href="https://cdnjs.cloudflare.com/ajax/libs/github-markdown-css/5.8.1/github-markdown.min.css">
+</head>
+<body>
+
+<!-- ============ SIDEBAR ============ -->
+<nav id="sidebar">
+  <div class="sb-brand">
+    <div class="sb-brand-icon">📘</div>
+    <div class="sb-brand-text">
+      <h1>AI Set Theory</h1>
+      <p>Interactive Digital Book</p>
+    </div>
+  </div>
+  <div class="sb-nav">
+    <a class="sb-link active" data-view="dashboard" onclick="showView('dashboard')">
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg>
+      Dashboard
+    </a>
+    <a class="sb-link" data-view="reader" onclick="showView('reader')">
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"/><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"/></svg>
+      Read Book
+    </a>
+    <a class="sb-link" data-view="tutor" onclick="showView('tutor')">
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="11" width="18" height="10" rx="2"/><circle cx="12" cy="5" r="2"/><path d="M12 7v4"/><line x1="8" y1="16" x2="8" y2="16"/><line x1="16" y1="16" x2="16" y2="16"/></svg>
+      AI Tutor
+    </a>
+    <a class="sb-link" data-view="quiz" onclick="showView('quiz'); resetQuizView();">
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3"/><path d="M12 17h.01"/></svg>
+      Quiz
+    </a>
+    <a class="sb-link" data-view="flashcards" onclick="openFlashcardsView()">
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="6" width="16" height="12" rx="2"/><rect x="6" y="2" width="16" height="12" rx="2"/></svg>
+      Flashcards
+    </a>
+    <a class="sb-link" onclick="toggleChaptersList()">
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="8" y1="6" x2="21" y2="6"/><line x1="8" y1="12" x2="21" y2="12"/><line x1="8" y1="18" x2="21" y2="18"/><line x1="3" y1="6" x2="3.01" y2="6"/><line x1="3" y1="12" x2="3.01" y2="12"/><line x1="3" y1="18" x2="3.01" y2="18"/></svg>
+      All Chapters
+    </a>
+    <div id="sb-chapters-list" class="sb-chapters-list"></div>
+  </div>
+</nav>
+
+<!-- ============ MAIN ============ -->
+<div id="main">
+  <div id="topbar">
+    <button id="burger" onclick="toggleSidebar()">☰</button>
+    <div class="search-box">
+      <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+      <input id="global-search" type="text" placeholder="Ask the AI tutor anything... (press Enter)"/>
+    </div>
+    <div class="topbar-icons">
+      <button class="icon-btn" title="Download book" onclick="downloadBookAsHTML()">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+      </button>
+      <button class="icon-btn"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg></button>
+      <button class="icon-btn"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.73 21a2 2 0 0 1-3.46 0"/></svg></button>
+      <button class="icon-btn"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg></button>
+    </div>
+  </div>
+
+  <div id="content">
+
+    <!-- ============ DASHBOARD VIEW ============ -->
+    <section id="view-dashboard" class="view active">
+      <div class="hero">
+        <div class="hero-content">
+          <h2>Learn Set Theory<br><span class="accent">with Artificial Intelligence</span></h2>
+          <p>Explore concepts through AI-powered explanations, adaptive learning, interactive quizzes, flashcards, and intelligent tutoring.</p>
+          <div class="hero-btns">
+            <button class="btn-primary" onclick="showView('reader')">Start Learning</button>
+            <button class="btn-secondary" onclick="showView('tutor')">Ask AI Tutor</button>
+          </div>
+        </div>
+        <div class="hero-brain">🧠</div>
+      </div>
+
+      <div class="stats-row">
+        <div class="stat-card"><div class="stat-icon">📖</div><div class="stat-num">12</div><div class="stat-label">Chapters</div></div>
+        <div class="stat-card"><div class="stat-icon">❓</div><div class="stat-num">500+</div><div class="stat-label">Practice Questions</div></div>
+        <div class="stat-card"><div class="stat-icon">🤖</div><div class="stat-num">AI</div><div class="stat-label">Personal Tutor</div></div>
+        <div class="stat-card"><div class="stat-icon">🏆</div><div class="stat-num">100%</div><div class="stat-label">Interactive Learning</div></div>
+      </div>
+
+      <div class="continue-card">
+        <div>
+          <h3>Continue Reading</h3>
+          <p>Resume your learning from where you left off.</p>
+          <button class="btn-primary" style="background:var(--blue);color:#fff;" onclick="openChapter(currentChapterIndex)">Continue</button>
+        </div>
+        <div class="continue-right">
+          <div class="cur-label">Current Chapter</div>
+          <div class="cur-chapter" id="dash-current-chapter">Chapter 1</div>
+          <div class="cur-sub" id="dash-current-chapter-sub">What Is a Set?</div>
+        </div>
+      </div>
+
+      <div class="progress-section">
+        <h3>Reading Progress</h3>
+        <div class="progress-track"><div class="progress-fill" id="progress-fill" style="width:0%"></div></div>
+        <div class="progress-labels"><span id="progress-pct">0%</span><span>Completed</span></div>
+      </div>
+
+      <div class="section-title">Choose Learning Mode</div>
+      <div class="mode-row">
+        <div class="mode-card selected" onclick="selectDashboardMode('beginner', this)">
+          <div class="mode-icon">🌱</div><h4>Beginner</h4><p>Simple explanations</p>
+        </div>
+        <div class="mode-card" onclick="selectDashboardMode('intermediate', this)">
+          <div class="mode-icon">📘</div><h4>Intermediate</h4><p>Detailed concepts</p>
+        </div>
+        <div class="mode-card" onclick="selectDashboardMode('advanced', this)">
+          <div class="mode-icon">🧮</div><h4>Advanced</h4><p>Mathematical approach</p>
+        </div>
+      </div>
+
+      <div class="section-title">AI Learning Tools</div>
+      <div class="tool-grid">
+        <div class="tool-card" onclick="showView('tutor')">
+          <div class="tool-icon">🤖</div><div><h4>AI Tutor</h4><p>Ask doubts instantly.</p></div>
+        </div>
+        <div class="tool-card" onclick="showView('reader')">
+          <div class="tool-icon">💡</div><div><h4>Smart Explanation</h4><p>Simplify difficult concepts.</p></div>
+        </div>
+        <div class="tool-card" onclick="showView('quiz'); resetQuizView();">
+          <div class="tool-icon">❓</div><div><h4>Quiz Generator</h4><p>Generate unlimited quizzes.</p></div>
+        </div>
+        <div class="tool-card" onclick="openFlashcardsView()">
+          <div class="tool-icon">🗂️</div><div><h4>Flashcards</h4><p>AI generated revision cards.</p></div>
+        </div>
+        <div class="tool-card" onclick="showView('tutor')">
+          <div class="tool-icon">🔊</div><div><h4>Read Aloud</h4><p>Listen while learning.</p></div>
+        </div>
+        <div class="tool-card" onclick="showView('reader')">
+          <div class="tool-icon">📄</div><div><h4>AI Summary</h4><p>Instant chapter summaries.</p></div>
+        </div>
+      </div>
+
+      <div class="section-title">Quick Actions</div>
+      <div class="quick-row">
+        <div class="quick-btn" onclick="showView('reader')">📘 Read Book</div>
+        <div class="quick-btn" onclick="showView('tutor')">🤖 AI Tutor</div>
+        <div class="quick-btn" onclick="showView('quiz'); resetQuizView();">❓ Take Quiz</div>
+      </div>
+      <div class="quick-row">
+        <div class="quick-btn">🔖 Bookmarks</div>
+        <div class="quick-btn">📝 My Notes</div>
+        <div class="quick-btn">📊 Progress</div>
+      </div>
+
+      <div class="chapters-header">
+        <div class="section-title" style="margin:0">Book Chapters</div>
+        <button class="view-all-btn" onclick="toggleChaptersList()">View All</button>
+      </div>
+      <div class="chapters-grid" id="dashboard-chapters-grid"></div>
+
+      <div class="section-title">Recent Activity</div>
+      <div class="activity-card">
+        <div class="activity-empty"><span class="check">✓</span> No recent activity yet.</div>
+      </div>
+
+      <div class="section-title">Why Learn with AI Set Theory?</div>
+      <div class="why-row">
+        <div class="why-card"><div class="why-icon">🧠</div><h4>AI Assisted Learning</h4><p>Get intelligent explanations tailored to your level of understanding.</p></div>
+        <div class="why-card"><div class="why-icon">🎓</div><h4>Exam Ready</h4><p>Practice chapter-wise quizzes, viva questions and important concepts.</p></div>
+        <div class="why-card"><div class="why-icon">📖</div><h4>Interactive Reading</h4><p>Learn through examples, animations and interactive diagrams.</p></div>
+        <div class="why-card"><div class="why-icon">📈</div><h4>Track Progress</h4><p>Continue learning exactly where you stopped.</p></div>
+      </div>
+
+      <div class="newsletter">
+        <h3>Stay Updated</h3>
+        <p>Receive updates whenever new chapters, quizzes or AI features are added.</p>
+        <div class="newsletter-form">
+          <input type="email" placeholder="Enter your email"/>
+          <button onclick="alert('Thanks! (Hook this up to your email service.)')">Subscribe</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ READER VIEW ============ -->
+    <section id="view-reader" class="view">
+      <div id="reader-content"></div>
+    </section>
+
+    <!-- ============ AI TUTOR VIEW ============ -->
+    <section id="view-tutor" class="view">
+      <div class="chat-container">
+        <div class="chat-view-header">
+          <h3>🤖 AI Set Theory Tutor</h3>
+          <p>Ask anything about sets — definitions, examples, proofs, or exam tips.</p>
+        </div>
+        <div id="chat-messages-full">
+          <div class="msg bot">Hi! I'm your Set Theory tutor. What would you like to understand better today? 📐</div>
+        </div>
+        <div id="chat-input-row-full">
+          <input id="chat-input-full" type="text" placeholder="Ask about sets..." onkeydown="if(event.key==='Enter')sendChatMessage('chat-input-full','chat-messages-full')"/>
+          <button id="chat-send-full" onclick="sendChatMessage('chat-input-full','chat-messages-full')">Send</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ QUIZ VIEW ============ -->
+    <section id="view-quiz" class="view">
+      <div class="quiz-container">
+        <div class="quiz-view-header"><h3>📝 AI Quiz Generator</h3></div>
+        <div id="quiz-body-full"></div>
+      </div>
+      <!-- Template for topic-selection screen, cloned back in on reset -->
+      <template id="quiz-topic-template">
+        <div class="quiz-topic-select">
+          <button class="quiz-topic-btn selected" onclick="selectQuizTopic('all', this)">🔀 All Topics</button>
+          <button class="quiz-topic-btn" onclick="selectQuizTopic('basics', this)">🔤 Sets &amp; Notation Basics</button>
+          <button class="quiz-topic-btn" onclick="selectQuizTopic('operations', this)">⚙️ Set Operations</button>
+          <button class="quiz-topic-btn" onclick="selectQuizTopic('laws', this)">📐 Laws of Algebra</button>
+          <button class="quiz-topic-btn" onclick="selectQuizTopic('cardinality', this)">🔢 Cardinality &amp; Word Problems</button>
+        </div>
+        <button class="quiz-start-btn" onclick="startQuizFlow()">Generate Quiz →</button>
+      </template>
+    </section>
+
+    <!-- ============ FLASHCARDS VIEW ============ -->
+    <section id="view-flashcards" class="view">
+      <div class="section-title" style="text-align:center">🗂️ Flashcards</div>
+      <div style="text-align:center;margin-bottom:24px;">
+        <select id="flashcard-chapter-select" onchange="buildFlashcardsForChapter(this.value)"
+          style="padding:10px 16px;border-radius:8px;border:1px solid var(--border);font-family:var(--sans);font-size:13px;"></select>
+      </div>
+      <div class="flashcard-wrap">
+        <div class="flashcard" onclick="flipFlashcard()">
+          <span id="flashcard-text">Loading…</span>
+        </div>
+        <div class="flashcard-nav">
+          <button onclick="prevFlashcard()">← Previous</button>
+          <button onclick="flipFlashcard()">Flip Card</button>
+          <button onclick="nextFlashcard()">Next →</button>
+        </div>
+        <div class="flashcard-counter" id="flashcard-counter"></div>
+      </div>
+    </section>
+
+  </div>
+
+  <!-- ============ FOOTER ============ -->
+  <footer id="page-footer">
+    <div class="footer-grid">
+      <div>
+        <h4 style="color:#fff">AI Set Theory</h4>
+        <p>A next-generation digital learning platform combining mathematics with Artificial Intelligence to provide an engaging and personalized learning experience.</p>
+      </div>
+      <div class="footer-col">
+        <h5>QUICK LINKS</h5>
+        <a onclick="showView('dashboard')">Home</a>
+        <a onclick="toggleChaptersList(); showView('reader')">Chapters</a>
+        <a onclick="showView('quiz'); resetQuizView();">Quiz</a>
+        <a onclick="showView('tutor')">AI Tutor</a>
+      </div>
+      <div class="footer-col">
+        <h5>AI FEATURES</h5>
+        <a onclick="showView('tutor')">AI Tutor</a>
+        <a onclick="showView('reader')">Smart Explanation</a>
+        <a onclick="openFlashcardsView()">Flashcards</a>
+        <a onclick="showView('tutor')">Read Aloud</a>
+        <a onclick="showView('quiz'); resetQuizView();">Quiz Generator</a>
+      </div>
+      <div class="footer-col">
+        <h5>DEVELOPER</h5>
+        <a style="color:#fff;font-weight:600;">Snehankur Mondal</a>
+        <a>MCA Student</a>
+        <a>CHRIST (Deemed to be University)</a>
+      </div>
+    </div>
+    <div class="footer-bottom">© 2026 AI Set Theory Digital Book. All Rights Reserved.</div>
+  </footer>
+</div>
+
+<!-- Floating chat button visible from any view -->
+<button id="chat-fab" onclick="toggleChatFab()">💬</button>
+
+<script src="https://cdn.jsdelivr.net/npm/marked/marked.min.js"></script>
+<script src="js/app.js"></script>
+
+<link rel="stylesheet"
+href="https://cdn.jsdelivr.net/npm/katex@0.16.22/dist/katex.min.css">
+
+<script defer
+src="https://cdn.jsdelivr.net/npm/katex@0.16.22/dist/katex.min.js"></script>
+
+<script defer
+src="https://cdn.jsdelivr.net/npm/katex@0.16.22/dist/contrib/auto-render.min.js"></script>
+
+</body>
+</html>
